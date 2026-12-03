@@ -80,14 +80,14 @@ final class PasswordRecoveryService
             . '/recovery.php?' . http_build_query(['token' => $token]);
         $ok = ($this->sendEmail)(
             $email,
-            'Password Recovery',
-            "Click on this link to change your password (valid for 30 minutes):\r\n" . $link,
+            'Réinitialise ton mot de passe Camagru',
+            "Clique sur ce lien pour changer ton mot de passe (valable 30 minutes) :\r\n" . $link,
             [
                 'From' => 'no-reply@camagru.test',
                 'Content-Type' => 'text/plain; charset=UTF-8',
             ]
         );
 
-        return $ok ? [] : ['email' => 'The recovery email could not be sent. Please try again.'];
+        return $ok ? [] : ['email' => 'L’email de récupération n’a pas pu être envoyé. Réessaie.'];
     }
 }

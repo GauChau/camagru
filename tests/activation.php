@@ -60,7 +60,7 @@ curl_setopt_array($handle, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 1
 $html = curl_exec($handle);
 $check($html !== false && curl_getinfo($handle, CURLINFO_RESPONSE_CODE) === 200, 'Le lien de renvoi doit ouvrir une page accessible sans jeton.');
 $check(str_contains($html, 'action="/activate.php"') && str_contains($html, 'name="csrf_token"'), 'La page de renvoi doit proposer son formulaire protégé par CSRF.');
-$check(!str_contains($html, 'An error has occured.'), 'La page de renvoi sans jeton ne doit pas afficher une erreur d’activation.');
+$check(!str_contains($html, 'Ce lien d’activation est invalide ou a déjà été utilisé.'), 'La page de renvoi sans jeton ne doit pas afficher une erreur d’activation.');
 curl_setopt($handle, CURLOPT_URL, $baseUrl . '/activate.php?token=incorrect');
 $html = curl_exec($handle);
 $check($html !== false && curl_getinfo($handle, CURLINFO_RESPONSE_CODE) === 400, 'Un lien mal formé doit toujours être refusé par HTTP.');

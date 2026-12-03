@@ -40,7 +40,7 @@ final class ActivationService
     {
         $email = strtolower(trim($email));
         if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-            return ['email' => 'Please enter a valid email address.'];
+            return ['email' => 'Renseigne une adresse email valide.'];
         }
 
         $token = $this->createNewEmailToken($email);
@@ -78,6 +78,6 @@ final class ActivationService
             ]
         );
 
-        return $ok ? [] : ['email' => 'The activation email could not be sent. Please try again.'];
+        return $ok ? [] : ['email' => 'L’email d’activation n’a pas pu être envoyé. Réessaie.'];
     }
 }

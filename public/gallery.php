@@ -100,6 +100,6 @@ Page::render(
         'commentsFor' => $commentsFor,
         'csrfToken' => $csrfToken,
     ],
-    title: 'Gallery — Camagru',
+    title: 'Galerie — Camagru',
     styles: ['/assets/css/gallery.css']
 );

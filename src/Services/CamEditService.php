@@ -67,9 +67,7 @@ final class CamEditService
             throw new InvalidArgumentException('L’image doit être un PNG ou JPEG de 4096 × 4096 pixels maximum.');
         }
 
-        set_error_handler(static function (): never {
-            throw new InvalidArgumentException('La capture ou le calque est invalide.');
-        }, E_WARNING | E_NOTICE);
+        set_error_handler(self::imageErrorHandler('La capture ou le calque est invalide.'), E_WARNING | E_NOTICE);
         try {
             // GD garde l’image décodée et un tampon supplémentaire lors de l’encodage PNG.
             $estimatedMemory = $info[0] * $info[1] * 8 + 32 * 1024 * 1024;
@@ -93,9 +91,7 @@ final class CamEditService
         // Décoder un seul calque à la fois pour borner la mémoire utilisée.
         foreach ($overlayNames as $overlayName) {
             $overlayContents = $this->overlays->readImage($overlayName);
-            set_error_handler(static function (): never {
-                throw new InvalidArgumentException('Le calque est invalide.');
-            }, E_WARNING | E_NOTICE);
+            set_error_handler(self::imageErrorHandler('Le calque est invalide.'), E_WARNING | E_NOTICE);
             try {
                 $overlayInfo = getimagesizefromstring($overlayContents);
                 if ($overlayInfo === false) {
@@ -158,6 +154,18 @@ final class CamEditService
             'image' => 'data:image/png;base64,' . base64_encode($contents),
             'image_url' => '/image.php?id=' . $imageId,
         ];
+    }
+
+    /** Refuse l’image sur tout avertissement de GD, sauf les remarques de libpng sur ses métadonnées. */
+    private static function imageErrorHandler(string $message): \Closure
+    {
+        return static function (int $level, string $error) use ($message): bool {
+            // Exemple : profil iCCP incorrect, fréquent dans les PNG exportés et sans effet sur les pixels.
+            if (str_contains($error, 'libpng warning')) {
+                return true;
+            }
+            throw new InvalidArgumentException($message);
+        };
     }
 
     private function orientJpeg(\GdImage $image, string $contents): \GdImage

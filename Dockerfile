@@ -23,6 +23,8 @@ COPY src/ src/
 COPY templates/ templates/
 COPY tests/ tests/
 COPY --chown=www-data:www-data storage/ storage/
+# Le volume nommé des montages hérite de ce propriétaire à sa création.
+RUN mkdir -p storage/cam_images && chown www-data:www-data storage/cam_images
 
 RUN printf 'ServerName localhost\n' > /etc/apache2/conf-available/servername.conf \
     && a2enconf servername

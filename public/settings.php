@@ -43,13 +43,13 @@ try {
 
         if (!Csrf::isValid('settings', $_POST['csrf_token'] ?? null)) {
             http_response_code(403);
-            $errors['csrf'] = 'The form has expired. Please try again.';
+            $errors['csrf'] = 'Le formulaire a expiré. Réessaie avec cette page.';
         } else {
             $passwords = [];
             foreach (['current_password', 'password', 'confirm_password'] as $field) {
                 $value = $_POST[$field] ?? '';
                 if (!is_string($value)) {
-                    $errors[$field] = 'Please enter a valid password.';
+                    $errors[$field] = 'Renseigne un mot de passe valide.';
                 } else {
                     $passwords[$field] = $value;
                 }
@@ -79,7 +79,7 @@ try {
 } catch (Throwable $exception) {
     http_response_code(503);
     $success = false;
-    $errors['settings'] = 'Your settings are temporarily unavailable. Please try again later.';
+    $errors['settings'] = 'Tes paramètres sont momentanément indisponibles. Réessaie plus tard.';
     error_log('Échec des paramètres : ' . get_class($exception) . ' (' . $exception->getCode() . ').');
 }
 
@@ -91,7 +91,7 @@ Page::render(
         'values' => $values,
         'csrfToken' => $csrfToken,
     ],
-    title: 'User settings — Camagru',
+    title: 'Paramètres — Camagru',
     styles: ['/assets/css/auth.css', '/assets/css/settings.css'],
     scripts: ['/assets/js/auth.js']
 );

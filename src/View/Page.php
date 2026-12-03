@@ -32,6 +32,12 @@ final class Page
         $escape = escape(...);
         $isLoggedIn = Session::userId() !== null;
         $logoutToken = $isLoggedIn ? Csrf::token('logout') : null;
+        // Mailpit est publié sur le même hôte que l'application.
+        $mailboxUrl = sprintf(
+            'http://%s:%s',
+            parse_url((string) getenv('APP_URL'), PHP_URL_HOST) ?: 'localhost',
+            getenv('MAILPIT_PORT') ?: '8025'
+        );
 
         require dirname(__DIR__, 2) . '/templates/partials/header.php';
         self::content($templatePath, array_merge($data, [

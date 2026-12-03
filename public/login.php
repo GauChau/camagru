@@ -14,7 +14,7 @@ require_once dirname(__DIR__) . '/src/bootstrap.php';
 Session::start();
 
 if (Session::userId() !== null) {
-    Response::redirect('/profile.php');
+    Response::redirect('/camedit.php');
 }
 
 $errors = [];
@@ -67,7 +67,7 @@ Page::render(
         'errors' => $errors,
         'csrfToken' => $csrfToken,
     ],
-    title: 'Login — Camagru',
+    title: 'Connexion — Camagru',
     styles: ['/assets/css/auth.css'],
     scripts: ['/assets/js/auth.js']
 );

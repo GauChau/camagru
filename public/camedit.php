@@ -93,7 +93,7 @@ Page::render(
         'photosError' => $photosError,
         'previousImages' => $previousImages,
     ],
-    title: 'Camedit — Camagru',
+    title: 'Studio — Camagru',
     styles: ['/assets/css/camedit.css'],
     scripts: ['/assets/js/camedit.js']
 );

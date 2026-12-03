@@ -12,7 +12,7 @@ final class LoginService
     {
     }
 
-    /** Retourne les erreurs du formulaire, ou un tableau vide si le compte est créé. */
+    /** Retourne les erreurs du formulaire, ou un tableau vide si la connexion est acceptée. */
     public function log(string $login, string $password): array
     {
         $login = trim($login);
@@ -26,15 +26,12 @@ final class LoginService
             return $errors;
         }
 
-        // Seul le hash est transmis au repository puis stocké dans users.password.
-        // $passwordHash = password_hash($password, PASSWORD_ARGON2ID);
-
         if (!$this->users->isPwdMatch($login, $password)) {
             return ['credentials' => 'Login ou mot de passe incorrect.'];
         }
 
         if (!$this->users->isAccountActivated($login)) {
-            return ['credentials' => 'Activate your email.'];
+            return ['credentials' => 'Active ton compte avec le lien reçu par email.'];
         }
         return [];
     }

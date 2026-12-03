@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             http_response_code(422);
         } catch (Throwable $exception) {
             http_response_code(503);
-            $errors['recovery'] = 'Password Recovery est momentanément indisponible. Réessaie plus tard.';
+            $errors['recovery'] = 'La récupération est momentanément indisponible. Réessaie plus tard.';
             // Ne jamais exposer les détails de connexion, les requêtes ou les mots de passe.
             error_log('Échec de récupération : ' . get_class($exception) . ' (' . $exception->getCode() . ').');
         }
@@ -53,6 +53,6 @@ Page::render(
         'errors' => $errors,
         'csrfToken' => $csrfToken,
     ],
-    title: 'Password Change - Camagru',
+    title: 'Mot de passe oublié — Camagru',
     styles: ['/assets/css/auth.css']
 );

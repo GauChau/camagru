@@ -118,10 +118,8 @@ final class UserRepository
             'SELECT activation FROM users WHERE lower(btrim(login)) = lower(:login)'
         );
         $query->execute(['login' => $login]);
-        $activation = $query->fetchColumn();
-
-        if($activation === false){return false;}
-        return true;
+        // Faux aussi bien pour un compte inactif que pour un login inconnu.
+        return $query->fetchColumn() === true;
     }
     public function getEmailAdress($login): ?string
     {

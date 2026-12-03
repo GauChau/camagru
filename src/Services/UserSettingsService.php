@@ -26,27 +26,28 @@ final class UserSettingsService
         $email = strtolower(trim($email));
         $errors = [];
 
-        if ($login === '' || preg_match('//u', $login) !== 1 || str_contains($login, "\0")) {
-            $errors['login'] = 'Please enter a valid username.';
+        // Mêmes règles qu'à l'inscription.
+        if (preg_match('/\A[^\s\p{C}]{3,40}\z/u', $login) !== 1) {
+            $errors['login'] = 'Le login doit contenir 3 à 40 caractères, sans espace.';
         }
         if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-            $errors['email'] = 'Please enter a valid email address.';
+            $errors['email'] = 'Renseigne une adresse email valide.';
         }
 
         $user = $this->users->findById($userId);
         if ($user === null) {
-            return ['settings' => 'Your account could not be found. Please log in again.'];
+            return ['settings' => 'Ton compte est introuvable. Reconnecte-toi.'];
         }
         if ($currentPassword === '' || !password_verify($currentPassword, $user['password'])) {
-            $errors['current_password'] = 'Your current password is incorrect.';
+            $errors['current_password'] = 'Ton mot de passe actuel est incorrect.';
         }
 
         if ($password !== '' || $confirmation !== '') {
             if (preg_match('/\A.{10,}\z/us', $password) !== 1 || preg_match('/[0-9]/', $password) !== 1) {
-                $errors['password'] = 'The new password must contain at least 10 characters and one number.';
+                $errors['password'] = 'Le mot de passe doit contenir au moins 10 caractères et au moins un chiffre.';
             }
             if ($password !== $confirmation) {
-                $errors['confirm_password'] = 'The new passwords must match.';
+                $errors['confirm_password'] = 'Les mots de passe doivent être identiques.';
             }
         }
 
@@ -68,20 +69,20 @@ final class UserSettingsService
 
             // Les index uniques protègent aussi contre deux modifications simultanées.
             return $this->findConflicts($userId, $login, $email)
-                ?: ['settings' => 'This username or email address is already in use.'];
+                ?: ['settings' => 'Ce login ou cette adresse email est déjà utilisé.'];
         }
 
-        return $updated ? [] : ['settings' => 'Your account changed during this request. Please try again.'];
+        return $updated ? [] : ['settings' => 'Ton compte a été modifié pendant la requête. Réessaie.'];
     }
 
     private function findConflicts(int $userId, string $login, string $email): array
     {
         $errors = [];
         if ($this->users->isLoginUsedByOther($login, $userId)) {
-            $errors['login'] = 'This username is already in use.';
+            $errors['login'] = 'Ce login est déjà utilisé.';
         }
         if ($this->users->isEmailUsedByOther($email, $userId)) {
-            $errors['email'] = 'This email address is already in use.';
+            $errors['email'] = 'Cette adresse email est déjà utilisée.';
         }
 
         return $errors;

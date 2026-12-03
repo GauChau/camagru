@@ -94,7 +94,7 @@ try {
     $response = $request('GET', '/settings.php');
     $check($response['status'] === 200, 'Les paramètres doivent être accessibles après connexion.');
     $check(in_array('Cache-Control: no-store', $response['headers'], true), 'La page ne doit pas être mise en cache.');
-    $check(str_contains($response['body'], 'aria-label="User settings"'), 'Le header doit contenir un engrenage accessible.');
+    $check(str_contains($response['body'], 'aria-label="Paramètres du compte"'), 'Le header doit contenir un engrenage accessible.');
     $check(str_contains($response['body'], 'value="' . $login . '"') && str_contains($response['body'], 'value="' . $email . '"'), 'Le formulaire doit afficher les données du compte connecté.');
     $check(!str_contains($response['body'], $original['password']), 'Le hash ne doit jamais être envoyé au navigateur.');
     $fields = ['csrf_token' => $csrf($response), 'login' => $login, 'email' => $email, 'current_password' => $password, 'password' => '', 'confirm_password' => ''];
@@ -104,6 +104,10 @@ try {
     $invalidCases = [
         ['login' => '   '],
         ['login' => ['unexpected']],
+        ['login' => 'ab'],
+        ['login' => 'avec espace'],
+        ['login' => str_repeat('a', 41)],
+        ['login' => "login\tavec_tab"],
         ['email' => 'invalide'],
         ['email' => ['unexpected']],
         ['current_password' => ''],
@@ -135,11 +139,11 @@ try {
     $check($response['status'] === 303 && $findUser($ids[0]) === $original, 'Sauvegarder sans changer le mot de passe doit conserver son hash.');
     $oldCsrf = $fields['csrf_token'];
     $response = $request('GET', '/settings.php');
-    $check(str_contains($response['body'], 'Your changes have been saved.'), 'Le succès doit être affiché après redirection.');
+    $check(str_contains($response['body'], 'Tes modifications ont été enregistrées.'), 'Le succès doit être affiché après redirection.');
     $fields['csrf_token'] = $csrf($response);
     $check($oldCsrf !== $fields['csrf_token'], 'Le CSRF doit être renouvelé après sauvegarde.');
     $check($request('POST', '/settings.php', array_replace($fields, ['csrf_token' => $oldCsrf]))['status'] === 403, 'L’ancien CSRF doit être refusé.');
-    $check(!str_contains($request('GET', '/settings.php')['body'], 'Your changes have been saved.'), 'Le succès ne doit pas être répété au rechargement.');
+    $check(!str_contains($request('GET', '/settings.php')['body'], 'Tes modifications ont été enregistrées.'), 'Le succès ne doit pas être répété au rechargement.');
 
     $newLogin = $login . "'updated";
     $newEmail = 'updated_' . $email;

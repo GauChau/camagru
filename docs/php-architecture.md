@@ -112,7 +112,7 @@ Le découpage garde les URL, les redirections et les messages, avec ces
 durcissements volontaires :
 
 - `Session::start()` envoie `Cache-Control: no-store` sur toutes les pages de
-  session, `profile.php` comprise.
+  session.
 - `Session::logout()` expire aussi le cookie de session, y compris quand
   `settings.php` détecte un compte disparu.
 - `Session::regenerate()` lève une exception si le renouvellement échoue ;

@@ -8,6 +8,7 @@ services:
     environment:
       APP_ENV: ${APP_ENV}
       APP_URL: ${APP_URL}
+      MAILPIT_PORT: ${MAILPIT_PORT:-8025}
       DB_HOST: db
       DB_PORT: "5432"
       DB_NAME: ${DB_NAME}
@@ -19,6 +20,8 @@ services:
       - ./templates:/var/www/html/templates:ro
       - ./tests:/var/www/html/tests:ro
       - ./storage:/var/www/html/storage
+      # Les montages restent dans un volume écrit par www-data, quel que soit l'hôte.
+      - cam_images:/var/www/html/storage/cam_images
     depends_on:
       db:
         condition: service_healthy
@@ -54,4 +57,4 @@ services:
 
 volumes:
   postgres_data:
-  storage:
+  cam_images:

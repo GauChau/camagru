@@ -65,7 +65,7 @@ Page::render(
         'token' => $token,
         'csrfToken' => $csrfToken,
     ],
-    title: 'Password Change - Camagru',
+    title: 'Nouveau mot de passe — Camagru',
     styles: ['/assets/css/auth.css'],
     scripts: ['/assets/js/auth.js']
 );

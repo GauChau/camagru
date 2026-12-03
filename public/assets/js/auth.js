@@ -16,14 +16,4 @@ if (form) {
         password.addEventListener('input', validateConfirmation);
         confirmation.addEventListener('input', validateConfirmation);
     }
-
-    // L'inscription est envoyée à PHP ; seule la connexion reste une maquette.
-    // if (form.dataset.authForm === 'login') {
-    //     form.addEventListener('submit', (event) => {
-    //         event.preventDefault();
-    //         const status = form.querySelector('[role="status"]');
-    //         status.textContent = 'La connexion n’est pas encore disponible.';
-    //         status.hidden = false;
-    //     });
-    // }
 }

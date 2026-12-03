@@ -22,8 +22,9 @@ final class RegistrationService
         $email = strtolower(trim($email));
         $errors = [];
 
-        if ($login === '' || preg_match('//u', $login) !== 1 || str_contains($login, "\0")) {
-            $errors['login'] = 'Renseigne un login valide.';
+        // 3 à 40 caractères visibles : ni espace, ni caractère de contrôle.
+        if (preg_match('/\A[^\s\p{C}]{3,40}\z/u', $login) !== 1) {
+            $errors['login'] = 'Le login doit contenir 3 à 40 caractères, sans espace.';
         }
 
         if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
@@ -77,6 +78,4 @@ final class RegistrationService
 
         return $errors;
     }
-
-
 }

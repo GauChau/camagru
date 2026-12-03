@@ -30,10 +30,10 @@ try {
 
         if (!Csrf::isValid('activation_resend', $_POST['csrf_token'] ?? null)) {
             http_response_code(403);
-            $errors['csrf'] = 'The form has expired. Please try again.';
+            $errors['csrf'] = 'Le formulaire a expiré. Réessaie avec cette page.';
         } elseif (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
             http_response_code(422);
-            $errors['email'] = 'Please enter a valid email address.';
+            $errors['email'] = 'Renseigne une adresse email valide.';
         } else {
             $users = new UserRepository(Database::connect());
             $activation = new ActivationService($users);

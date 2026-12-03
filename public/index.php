@@ -11,6 +11,5 @@ Session::start();
 Page::render(
     'home',
     title: 'Camagru',
-    styles: ['/assets/css/home.css'],
-    scripts: ['/assets/js/main.js']
+    styles: ['/assets/css/home.css']
 );

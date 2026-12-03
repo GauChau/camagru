@@ -2,7 +2,7 @@
         <div class="gallery-heading">
             <div>
                 <p class="gallery-eyebrow">Les créations de la communauté</p>
-                <h1 id="gallery-title">Gallery</h1>
+                <h1 id="gallery-title">Galerie</h1>
                 <p class="gallery-intro">Tous les montages, les plus récents en premier.</p>
             </div>
             <?php if ($isLoggedIn): ?>
@@ -25,7 +25,7 @@
             <div class="gallery-meta"><span><?= $total ?> montage<?= $total > 1 ? 's' : '' ?></span><span>Page <?= $page ?> sur <?= $pageCount ?></span></div>
             <div class="gallery-grid">
                 <?php foreach ($images as $image): ?>
-                    <?php $date = new DateTimeImmutable($image['created_at']); ?>
+                    <?php $date = (new DateTimeImmutable($image['created_at']))->setTimezone(new DateTimeZone(date_default_timezone_get())); ?>
                     <article class="gallery-card" id="image-<?= $image['id'] ?>" aria-label="Montage de <?= $escape($image['login']) ?>">
                         <a class="gallery-image-link" href="/image.php?id=<?= $image['id'] ?>" aria-label="Voir le montage de <?= $escape($image['login']) ?> en grand">
                             <img class="gallery-image" src="/image.php?id=<?= $image['id'] ?>" alt="Montage de <?= $escape($image['login']) ?>" loading="lazy">

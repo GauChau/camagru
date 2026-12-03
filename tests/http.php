@@ -104,7 +104,7 @@ foreach (['/index.php', '/gallery.php'] as $path) {
         && substr_count($page['body'], 'class="site-footer"') === 1,
         $path . ' doit s’afficher avec une seule enveloppe HTML.');
 }
-foreach (['/settings.php' => '/login.php', '/profile.php' => '/index.php'] as $path => $target) {
+foreach (['/settings.php' => '/login.php'] as $path => $target) {
     $response = $request('GET', $path);
     $check($response['status'] === 303 && ($response['headers']['location'] ?? '') === $target,
         $path . ' doit rediriger les visiteurs anonymes vers ' . $target . '.');
